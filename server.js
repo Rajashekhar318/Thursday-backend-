@@ -1,33 +1,27 @@
 import "dotenv/config";
 import express from "express";
-import { mymiddle } from "./middleware/mymiddle.js";
-import { User } from "./models/schema.js";
-import mongoose from "mongoose";
 import connectdb from "./config/db.js";
-import { deluser, finduser, update, updateuser} from "./controller/auth.js";
+import { deluser, finduser, update, updateuser, userlist } from "./controller/auth.js";
 import authRouter from "./routes/authRoutes.js";
+import { tokenjwt } from "./middleware/mymiddle.js";
+import { admin } from "./middleware/roleMiddleware.js";
 
 const app = express();
-
 app.use(express.json());
+await connectdb();
 
+app.get("/", userlist);
 
-connectdb();
+app.use("/auth", authRouter);
 
-app.get("/", (req, res) => {
-  res.status(200).send("This is get method!");
-});
+app.delete("/delete", tokenjwt, deluser);
 
-app.use('/auth', authRouter)
+app.get("/finduser", tokenjwt, admin, finduser);
 
-app.delete('/delete', deluser)
+app.patch("/updateuser", tokenjwt, updateuser);1
 
-app.get('/finduser', finduser)
-
-app.patch('/updateuser', updateuser)
-
-app.get('/updateuserbyput', update)
+app.put("/updateuserbyput", tokenjwt, update);
 
 app.listen(3000, () => {
-  console.log("listening to 3000...");
+  console.log("listening to port 3000 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!");
 });

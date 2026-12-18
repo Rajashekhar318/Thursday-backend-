@@ -5,7 +5,7 @@ const connectdb = async () => {
     await mongoose.connect(process.env.MONGO);
     console.log("Connected successfully");
   } catch (error) {
-    console.log("Not connected succefully");
+    console.log("Not connected successfully:", error.message);
     process.exit(1);
   }
 };

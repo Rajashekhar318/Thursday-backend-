@@ -1,9 +1,9 @@
-import { Router, Router } from "express";
-import {registerUser, userLogin } from "./controller/auth.js";
+import { Router } from "express";
+import { registerUser, userLogin } from "../controller/auth.js";
 
-const Router = Router()
+const router = Router();
 
-Router.post('/register', registerUser)
-Router.post('/login', userLogin)
+router.post("/register", registerUser);
+router.post("/login", userLogin);
 
-export default Router
+export default router;
