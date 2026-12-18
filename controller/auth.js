@@ -225,6 +225,39 @@ export const finduser = async (req, res) => {
   }
 };
 
+//Find User API
+
+export const finduserbyid = async (req, res) => {
+  try {
+    const { email } = req.query;
+
+    if (!email || typeof email !== "string") {
+      return res
+        .status(400)
+        .json({ status: false, message: "Email is required" });
+    }
+
+    const userdata = await User.findOne({ email });
+
+    // Check user
+    if (!userdata) {
+      return res
+        .status(404)
+        .json({ status: false, message: "User Not Found!" });
+    }
+
+    //Show User detail
+    return res.status(200).json({
+      status: true,
+      message: "User Found Successfully!",
+      userdata: userdata,
+    });
+  } catch (error) {
+    return res.status(500).json({ status: false, message: error.message });
+  }
+};
+
+
 // UPDATE USER API
 
 export const updateuser = async (req, res) => {
